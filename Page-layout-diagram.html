@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسم توضيحي — هيكلة الصفحة باستخدام Div</title>
+<style>
+  /* ============================================================
+     رسم توضيحي يُظهر توزيع المساحات وهيكل div في صفحة
+     كلية التربية أوجلة (نموذج الإجابة البسيط)
+     ============================================================ */
+
+  :root {
+    --accent: #2c7a7b;
+    --ink: #1a202c;
+    --ink-soft: #4a5568;
+    --paper: #fdfdfd;
+    --rule: #e2e8f0;
+
+    /* ألوان مميزة لكل div */
+    --c-header:    #3182ce;   /* أزرق: الرأس */
+    --c-container: #fbd38d;   /* برتقالي فاتح: الحاوية */
+    --c-sidebar:   #38a169;   /* أخضر: القائمة الجانبية */
+    --c-main:      #d69e2e;   /* ذهبي: المحتوى الأوسط */
+    --c-item:      #4a5568;   /* رمادي داكن: عناصر القائمة */
+    --c-footer:    #805ad5;   /* بنفسجي: التذييل */
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Tahoma", "Noto Naskh Arabic", sans-serif;
+    background: #edf2f7;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 30px auto;
+    background: var(--paper);
+    padding: 40px 50px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 4px;
+  }
+
+  /* ====== رأس الرسم ====== */
+  .doc-header {
+    border-bottom: 3px double var(--accent);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 14px;
+    font-size: 13px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .doc-header h1 {
+    color: var(--accent);
+    font-size: 24px;
+    margin: 0 0 6px 0;
+  }
+  .doc-header .subtitle {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* ====== مقدمة قصيرة ====== */
+  .intro {
+    background: #ebf8ff;
+    border-right: 4px solid #3182ce;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    color: #2c5282;
+  }
+
+  /* ====== مفتاح الألوان ====== */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .legend .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #f7fafc;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+  .legend .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  .legend .item code {
+    background: #edf2f7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #2d3748;
+    font-family: "Consolas", monospace;
+    direction: ltr;
+    font-size: 12.5px;
+  }
+
+  /* ====== عنوان القسم ====== */
+  h2.section {
+    color: var(--accent);
+    font-size: 18px;
+    margin: 24px 0 12px 0;
+    border-right: 4px solid var(--accent);
+    padding-right: 10px;
+  }
+
+  /* ====== مخطط الـ div الكبير ====== */
+  .blueprint {
+    border: 2px dashed #a0aec0;
+    border-radius: 6px;
+    padding: 0;
+    background: #fafafa;
+    overflow: hidden;
+    direction: rtl;
+  }
+
+  /* بادج اسم الكلاس */
+  .div-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.85);
+    color: #2d3748;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(0,0,0,0.12);
+    direction: ltr;
+    margin: 4px;
+  }
+  .div-tag .pct {
+    color: #718096;
+    font-weight: normal;
+    margin-right: 4px;
+  }
+
+  /* —— div.header —— */
+  .bp-header {
+    background: var(--c-header);
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .bp-header .role {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 6px 0;
+  }
+  .bp-header .desc {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  /* —— div.container —— */
+  .bp-container {
+    background: yellow;
+    display: flex;
+    align-items: stretch;
+    min-height: 360px;
+    padding: 16px;
+    gap: 8px;
+    position: relative;
+  }
+  .bp-container .container-tag {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 5;
+  }
+
+  /* —— div.sidebar —— */
+  .bp-sidebar {
+    background: var(--c-sidebar);
+    color: #fff;
+    width: 220px;
+    flex-shrink: 0;
+    padding: 14px;
+    border-radius: 3px;
+  }
+  .bp-sidebar h4 {
+    font-size: 15px;
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+  }
+  .bp-sidebar .item-tag {
+    display: block;
+    background: var(--c-item);
+    color: #fff;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: "Consolas", monospace;
+    direction: ltr;
+  }
+  .bp-sidebar .item-tag .ar {
+    font-family: "Segoe UI", sans-serif;
+    direction: rtl;
+    color: #cbd5e0;
+    font-size: 12px;
+    display: block;
+  }
+
+  /* —— div.main —— */
+  .bp-main {
+    background: var(--c-main);
+    color: #fff;
+    flex: 1;
+    padding: 14px;
+    border-radius: 3px;
+  }
+  .bp-main h4 {
+    font-size: 15px;
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+  }
+  .bp-main .main-block {
+    background: rgba(255,255,255,0.18);
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+  .bp-main .main-block code {
+    background: rgba(0,0,0,0.2);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-family: "Consolas", monospace;
+    direction: ltr;
+    font-size: 12px;
+  }
+
+  /* —— div.footer —— */
+  .bp-footer {
+    background: var(--c-footer);
+    color: #fff;
+    padding: 22px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .bp-footer .role {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 6px 0;
+  }
+  .bp-footer .desc {
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+
+  /* ====== صندوق الحقائق ====== */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .facts .fact {
+    background: #f7fafc;
+    border-right: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+  .facts .fact b { color: var(--accent); }
+
+  /* ====== كود مرجعي مصغر ====== */
+  .code-block {
+    background: #f8fafc;
+    border: 1px solid #cbd5e0;
+    border-right: 4px solid #cbd5e0;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    color: #2d3748;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-block .tag    { color: #c53030; }
+  .code-block .attr   { color: #2b6cb0; }
+  .code-block .str    { color: #2f855a; }
+  .code-block .comment{ color: #718096; font-style: italic; }
+  .code-block .label-top {
+    direction: rtl;
+    text-align: right;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--rule);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ====== تذييل ====== */
+  .doc-footer {
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 24px; }
+    .legend { grid-template-columns: 1fr; }
+    .facts  { grid-template-columns: 1fr; }
+    .bp-container { flex-direction: column; }
+    .bp-sidebar { width: 100%; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ====== رأس الرسم ====== -->
+  <header class="doc-header">
+    <span class="doc-badge">رسم توضيحي</span>
+    <h1>هيكلة الصفحة باستخدام Div</h1>
+    <p class="subtitle">كيف تتوزع المساحات والألوان داخل صفحة كلية التربية أوجلة</p>
+  </header>
+
+  <!-- ====== مقدمة ====== -->
+  <div class="intro">
+    الرسم التالي يُظهر الصفحة من الأعلى (الرأس) ثم الحاوية الوسطى التي تنقسم إلى
+    قائمة جانبية على اليمين ومحتوى أوسط على اليسار، ثم التذييل في الأسفل.
+    كل كتلة ملوّنة بلون مميز وتحمل اسم الكلاس الخاص بها.
+  </div>
+
+  <!-- ====== مفتاح الألوان ====== -->
+  <h2 class="section">مفتاح الألوان</h2>
+  <div class="legend">
+    <div class="item">
+      <div class="swatch" style="background:var(--c-header);"></div>
+      <code>&lt;div class="header"&gt;</code>
+    </div>
+    <div class="item">
+      <div class="swatch" style="background:yellow;"></div>
+      <code>&lt;div class="container"&gt;</code>
+    </div>
+    <div class="item">
+      <div class="swatch" style="background:var(--c-sidebar);"></div>
+      <code>&lt;div class="sidebar"&gt;</code>
+    </div>
+    <div class="item">
+      <div class="swatch" style="background:var(--c-item);"></div>
+      <code>&lt;div class="item"&gt;</code>
+    </div>
+    <div class="item">
+      <div class="swatch" style="background:var(--c-main);"></div>
+      <code>&lt;div class="main"&gt;</code>
+    </div>
+    <div class="item">
+      <div class="swatch" style="background:var(--c-footer);"></div>
+      <code>&lt;div class="footer"&gt;</code>
+    </div>
+  </div>
+
+  <!-- ====== المخطط الكبير ====== -->
+  <h2 class="section">المخطط المكاني (Blueprint)</h2>
+
+  <div class="blueprint">
+
+    <!-- 1) الرأس -->
+    <div class="bp-header">
+      <span class="div-tag">div.header &nbsp;<span class="pct">— عرض كامل 100%</span></span>
+      <div class="role">رأس الصفحة</div>
+      <div class="desc">«كلية التربية أوجلة» — عنوان واضح في الوسط</div>
+    </div>
+
+    <!-- 2) الحاوية -->
+    <div class="bp-container">
+
+      <span class="div-tag container-tag">div.container &nbsp;<span class="pct">— display:flex</span></span>
+
+      <!-- 2أ) القائمة الجانبية -->
+      <div class="bp-sidebar">
+        <span class="div-tag">div.sidebar &nbsp;<span class="pct">— width:220px</span></span>
+        <h4>أقسام الكلية</h4>
+        <div class="item-tag">
+          div.item
+          <span class="ar">قسم الحاسوب</span>
+        </div>
+        <div class="item-tag">
+          div.item
+          <span class="ar">قسم الأحياء</span>
+        </div>
+        <div class="item-tag">
+          div.item
+          <span class="ar">قسم علم النفس</span>
+        </div>
+        <div class="item-tag">
+          div.item
+          <span class="ar">قسم اللغة الإنجليزية</span>
+        </div>
+      </div>
+
+      <!-- 2ب) المحتوى الأوسط -->
+      <div class="bp-main">
+        <span class="div-tag">div.main &nbsp;<span class="pct">— flex:1 (يأخذ باقي المساحة)</span></span>
+        <h4>المحتوى الأوسط</h4>
+        <div class="main-block"><code>&lt;h2&gt;</code> نبذة عن الكلية + فقرة <code>&lt;p&gt;</code></div>
+        <div class="main-block"><code>&lt;h2&gt;</code> الرسالة + فقرة <code>&lt;p&gt;</code></div>
+        <div class="main-block"><code>&lt;h2&gt;</code> الأهداف + فقرة <code>&lt;p&gt;</code></div>
+      </div>
+
+    </div>
+
+    <!-- 3) التذييل -->
+    <div class="bp-footer">
+      <span class="div-tag">div.footer &nbsp;<span class="pct">— عرض كامل 100%</span></span>
+      <div class="role">تذييل الصفحة</div>
+      <div class="desc">معلومات الاتصال وحقوق النشر</div>
+    </div>
+
+  </div>
+
+  <!-- ====== حقائق سريعة ====== -->
+  <h2 class="section">ملاحظات هامة عن التوزيع</h2>
+  <div class="facts">
+    <div class="fact"><b>header:</b> يأخذ عرض الصفحة كاملًا (100%) ويأتي أولًا.</div>
+    <div class="fact"><b>container:</b> حاوية شفافة تضم sidebar + main جنبًا إلى جنب.</div>
+    <div class="fact"><b>sidebar:</b> عرض ثابت 220px ولا يتمدد مع الشاشة.</div>
+    <div class="fact"><b>main:</b> يستخدم <code>flex:1</code> فيأخذ كل المساحة المتبقية.</div>
+    <div class="fact"><b>item:</b> كتل صغيرة داخل sidebar، تعرض اسم القسم.</div>
+    <div class="fact"><b>footer:</b> يأخذ عرض الصفحة كاملًا ويأتي في الأسفل.</div>
+  </div>
+
+  <!-- ====== الكود المرجعي المصغر ====== -->
+  <h2 class="section">الهيكل في كود HTML</h2>
+  <div class="code-block"><span class="label-top">شكل div في ملف HTML (النسخة المختصرة)</span><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"header"</span><span class="tag">&gt;</span>كلية التربية أوجلة<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"container"</span><span class="tag">&gt;</span>
+
+  <span class="comment">&lt;!-- القائمة الجانبية --&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"sidebar"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"item"</span><span class="tag">&gt;</span>قسم الحاسوب<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"item"</span><span class="tag">&gt;</span>قسم الأحياء<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"item"</span><span class="tag">&gt;</span>قسم علم النفس<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"item"</span><span class="tag">&gt;</span>قسم اللغة الإنجليزية<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+
+  <span class="comment">&lt;!-- المحتوى الأوسط --&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"main"</span><span class="tag">&gt;</span>
+    ... نبذة، رسالة، أهداف ...
+  <span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"footer"</span><span class="tag">&gt;</span>كلية التربية أوجلة © 2026<span class="tag">&lt;/div&gt;</span></div>
+
+  <!-- ====== تذييل الرسم ====== -->
+  <footer class="doc-footer">
+    رسم توضيحي — هيكلة الصفحة باستخدام Div &bull; مادة تصميم المواقع الإلكترونية
+  </footer>
+
+</div>
+
+</body>
+</html>

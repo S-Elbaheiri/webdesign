@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج إجابة محدّث — كلية التربية أوجلة</title>
+
+<!-- ============================================================
+     نموذج إجابة الواجب المنزلي الأول — النسخة المحدّثة
+     التعديلان المطبّقان على النسخة الأصلية:
+       (1) إدراج صورة شعار الكلية أعلى اليمين مع بقاء الاسم في المنتصف
+       (2) إدراج العلامة المائية (Background.jpg) كخلفية للصفحة
+     ============================================================ -->
+
+<style>
+  /* ====== إعادة الضبط العامة ====== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Tahoma", "Segoe UI", "Noto Naskh Arabic", sans-serif;
+    color: #2d3748;
+    line-height: 1.8;
+
+    /* ==== (2) العلامة المائية كخلفية للصفحة ==== */
+    background-color: #edf2f7;                       /* لون احتياطي خارج حدود الصورة */
+    background-image: url("Background.jpg");
+    background-repeat: no-repeat;                    /* نسخة واحدة */
+    background-position: center;                     /* في منتصف الشاشة */
+    background-attachment: fixed;                     /* ثابتة عند التمرير */
+    background-size: 560px;                           /* حجم مناسب لعلامة مائية */
+  }
+
+  /* ====== الحاوية الرئيسية للصفحة ====== */
+  .page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.55);   /* شبه شفافة فتظهر العلامة المائية عبر حواف الصفحة */
+    box-shadow: 0 0 30px rgba(0,0,0,0.08);
+  }
+
+  /* ====== 1) الرأس العلوي: الشعار يمين + الاسم في المنتصف + اتصال يسار ====== */
+  .header {
+    position: relative;                                  /* لتمركز الشعار ومعلومات الاتصال تمركزًا مطلقًا */
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+    color: #fff;
+    padding: 28px 150px;                                 /* فراغ على الجانبين لاستيعاب الشعار والاتصال */
+    text-align: center;                                  /* اسم الكلية في المنتصف */
+  }
+  .header .logo-img {
+    position: absolute;                                  /* الشعار خارج التدفق العادي */
+    right: 30px;                                         /* أعلى اليمين */
+    top: 50%;
+    transform: translateY(-50%);                         /* توسيط رأسي دقيق */
+    width: 80px;
+    height: 80px;
+  }
+  .header .title-block .main-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .header .title-block .sub-title {
+    font-size: 13px;
+    color: #bee3f8;
+    letter-spacing: 1px;
+  }
+  .header .quick-contact {
+    position: absolute;                                  /* معلومات الاتصال على اليسار */
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #bee3f8;
+    text-align: left;
+  }
+  .header .quick-contact .phone {
+    color: #fff;
+    font-weight: bold;
+  }
+
+  /* ====== شريط ثانوي تحت الرأس ====== */
+  .sub-bar {
+    background: #2a4365;
+    color: #cbd5e0;
+    padding: 8px 40px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sub-bar .breadcrumb span { color: #fff; }
+  .sub-bar .date { color: #90cdf4; }
+
+  /* ====== 2) الحاوية الرئيسية: قائمة + محتوى ====== */
+  .container {
+    display: flex;
+    min-height: 520px;
+  }
+
+  /* ====== 2أ) القائمة الجانبية ====== */
+  .sidebar {
+    width: 260px;
+    background: rgba(30, 58, 95, 0.92);   /* شبه شفافة: تظهر العلامة المائية خلفها بخفة */
+    color: #fff;
+    padding: 24px 18px;
+    flex-shrink: 0;
+  }
+  .sidebar .sidebar-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #4299e1;
+  }
+  .sidebar .dept-item {
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: #2c5282;
+    border-right: 4px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+  .sidebar .dept-item:hover {
+    background: #3182ce;
+    border-right-color: #fbd38d;
+    transform: translateX(-4px);
+  }
+  .sidebar .dept-item .icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+  }
+  .sidebar .extra-links {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px dashed #4a5568;
+  }
+  .sidebar .extra-links .link-item {
+    display: block;
+    padding: 8px 14px;
+    color: #bee3f8;
+    font-size: 13.5px;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+  .sidebar .extra-links .link-item:hover {
+    background: #2c5282;
+    color: #fff;
+  }
+
+  /* ====== 2ب) المحتوى الأوسط ====== */
+  .main {
+    flex: 1;
+    padding: 32px 38px;
+    background: rgba(255, 255, 255, 0.08);   /* أبيض شبه شفاف: العلامة المائية تظهر خلف النص */
+  }
+
+  /* لافتة ترحيب */
+  .welcome-banner {
+    background: linear-gradient(135deg, rgba(235,248,255,0.85) 0%, rgba(195,218,254,0.85) 100%);
+    padding: 22px 26px;
+    border-right: 6px solid #3182ce;
+    border-radius: 6px;
+    margin-bottom: 26px;
+  }
+  .welcome-banner h2 {
+    color: #2c5282;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .welcome-banner p {
+    color: #2a4365;
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  /* عناوين الأقسام */
+  .main h2.section-title {
+    color: #2c5282;
+    font-size: 19px;
+    border-bottom: 2px solid #bee3f8;
+    padding-bottom: 8px;
+    margin: 26px 0 14px 0;
+  }
+
+  .main p {
+    margin-bottom: 12px;
+    color: #4a5568;
+    font-size: 14.5px;
+  }
+
+  /* بطاقات الأقسام */
+  .cards-row {
+    display: flex;
+    gap: 14px;
+    margin: 18px 0 28px 0;
+    flex-wrap: wrap;
+  }
+  .cards-row .card {
+    flex: 1;
+    min-width: 130px;
+    background: rgba(247, 250, 252, 0.88);   /* شبه شفافة لتظهر العلامة المائية */
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #3182ce;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .cards-row .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(49,130,206,0.15);
+  }
+  .cards-row .card .num {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2c5282;
+    display: block;
+  }
+  .cards-row .card .lbl {
+    font-size: 13px;
+    color: #718096;
+  }
+
+  /* قائمة الأهداف */
+  .main ul.goals-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 20px 0;
+  }
+  .main ul.goals-list li {
+    padding: 8px 14px 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    position: relative;
+    padding-right: 24px;
+    font-size: 14.5px;
+    color: #4a5568;
+  }
+  .main ul.goals-list li:before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: #38a169;
+    font-weight: bold;
+  }
+
+  /* جدول الإحصاءات */
+  .main table.stats {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 24px 0;
+    font-size: 14px;
+  }
+  .main table.stats th,
+  .main table.stats td {
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    text-align: right;
+  }
+  .main table.stats thead {
+    background: #2c5282;
+    color: #fff;
+  }
+  .main table.stats tbody tr:nth-child(even) {
+    background: rgba(247, 250, 252, 0.88);   /* شبه شفافة */
+  }
+
+  /* ====== 3) التذييل ====== */
+  .footer {
+    background: #1a365d;
+    color: #cbd5e0;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13.5px;
+  }
+  .footer .footer-col h4 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 15px;
+    border-bottom: 1px solid #4a5568;
+    padding-bottom: 4px;
+  }
+  .footer .footer-col p { margin: 4px 0; }
+  .footer .footer-col .contact-line {
+    display: block;
+    padding: 3px 0;
+  }
+  .footer .copyright {
+    background: #0d2444;
+    color: #90cdf4;
+    text-align: center;
+    padding: 10px;
+    font-size: 12.5px;
+  }
+
+  /* ====== شريط نموذج الإجابة التعليمي ====== */
+  .answer-note {
+    background: #fffbeb;
+    border-right: 6px solid #d69e2e;
+    padding: 18px 24px;
+    margin: 0;
+    font-size: 13.5px;
+    color: #744210;
+  }
+  .answer-note strong {
+    color: #975a16;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .answer-note ul {
+    margin: 8px 0 0 0;
+    padding-right: 20px;
+  }
+  .answer-note li { margin: 4px 0; }
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     نموذج إجابة — يبدأ من هنا
+     ============================================================ -->
+<div class="page-wrapper">
+
+  <!-- ============== 1) الرأس العلوي: الشعار + الاسم + الاتصال ============== -->
+  <div class="header">
+    <img src="logo.jpg" alt="شعار كلية التربية أوجلة" class="logo-img">
+    <div class="title-block">
+      <div class="main-title">كلية التربية أوجلة</div>
+      <div class="sub-title">Awjila College of Education</div>
+    </div>
+    <div class="quick-contact">
+      <div>هاتف: <span class="phone">091-234-5678</span></div>
+      <div style="margin-top:4px;">info@awjila.edu</div>
+    </div>
+  </div>
+
+  <!-- شريط ثانوي -->
+  <div class="sub-bar">
+    <div class="breadcrumb">الرئيسية &nbsp;»&nbsp; <span>عن الكلية</span></div>
+    <div class="date">آخر تحديث: ديسمبر 2026</div>
+  </div>
+
+  <!-- ============== 2) الحاوية: قائمة جانبية + محتوى ============== -->
+  <div class="container">
+
+    <!-- ============== 2أ) القائمة الجانبية ============== -->
+    <div class="sidebar">
+      <div class="sidebar-title">أقسام الكلية</div>
+
+      <div class="dept-item">
+        <span class="icon">💻</span>
+        <span>قسم الحاسوب</span>
+      </div>
+      <div class="dept-item">
+        <span class="icon">🧬</span>
+        <span>قسم الأحياء</span>
+      </div>
+      <div class="dept-item">
+        <span class="icon">🧠</span>
+        <span>قسم علم النفس</span>
+      </div>
+      <div class="dept-item">
+        <span class="icon">📖</span>
+        <span>قسم اللغة الإنجليزية</span>
+      </div>
+
+      <div class="extra-links">
+        <a class="link-item" href="#">التسجيل الإلكتروني</a>
+        <a class="link-item" href="#">الخريجون</a>
+        <a class="link-item" href="#">المكتبة الرقمية</a>
+        <a class="link-item" href="#">تواصل معنا</a>
+      </div>
+    </div>
+
+    <!-- ============== 2ب) المحتوى الأوسط ============== -->
+    <div class="main">
+
+      <!-- لافتة ترحيب -->
+      <div class="welcome-banner">
+        <h2>مرحبًا بكم في كلية التربية أوجلة</h2>
+        <p>منارة علمية في قلب الواحات، تخّرج معلمين مؤهلين في تخصصات علمية وإنسانية متنوعة.</p>
+      </div>
+
+      <!-- نبذة -->
+      <h2 class="section-title">نبذة عن الكلية</h2>
+      <p>
+        تأسست كلية التربية أوجلة لتلبية حاجة المنطقة الشرقية من الكوادر التربوية المؤهلة،
+        وتعمل الكلية على إعداد معلمين متخصصين في أربعة أقسام رئيسية: الحاسوب، الأحياء،
+        علم النفس، واللغة الإنجليزية. تتبنى الكلية منهجية تعليمية حديثة تواكب متطلبات
+        العصر وتسهم في تطوير العملية التعليمية بمدارس المنطقة.
+      </p>
+
+      <!-- بطاقات إحصائية سريعة -->
+      <div class="cards-row">
+        <div class="card">
+          <span class="num">4</span>
+          <span class="lbl">أقسام علمية</span>
+        </div>
+        <div class="card">
+          <span class="num">+800</span>
+          <span class="lbl">طالب وطالبة</span>
+        </div>
+        <div class="card">
+          <span class="num">+45</span>
+          <span class="lbl">عضو هيئة تدريس</span>
+        </div>
+        <div class="card">
+          <span class="num">+15</span>
+          <span class="lbl">دفعة خريجين</span>
+        </div>
+      </div>
+
+      <!-- الرسالة -->
+      <h2 class="section-title">الرسالة</h2>
+      <p>
+        تقديم تعليم جيد يتوافق مع المعايير الأكاديمية الحديثة، وتخريج كوادر تربوية
+        قادرة على المساهمة الفاعلة في تطوير العملية التعليمية بمدارس المنطقة،
+        مع التوظيف الأمثل للتقنية والبحث العلمي.
+      </p>
+
+      <!-- الأهداف -->
+      <h2 class="section-title">الأهداف</h2>
+      <ul class="goals-list">
+        <li>إعداد معلمين متخصصين في المجالات العلمية والإنسانية.</li>
+        <li>توظيف التقنية الحديثة في العملية التعليمية.</li>
+        <li>تشجيع البحث العلمي والابتكار لدى الطلاب.</li>
+        <li>تطوير البرامج الأكاديمية بما يواكب احتياجات سوق العمل.</li>
+        <li>تعزيز الشراكة مع المؤسسات التعليمية المحلية.</li>
+      </ul>
+
+      <!-- جدول تخصصات الأقسام -->
+      <h2 class="section-title">تخصصات الأقسام</h2>
+      <table class="stats">
+        <thead>
+          <tr>
+            <th>القسم</th>
+            <th>عدد الطلاب</th>
+            <th>المدة</th>
+            <th>الدرجة العلمية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>قسم الحاسوب</td><td>220</td><td>4 سنوات</td><td>بكالوريوس</td></tr>
+          <tr><td>قسم الأحياء</td><td>180</td><td>4 سنوات</td><td>بكالوريوس</td></tr>
+          <tr><td>قسم علم النفس</td><td>200</td><td>4 سنوات</td><td>بكالوريوس</td></tr>
+          <tr><td>قسم اللغة الإنجليزية</td><td>240</td><td>4 سنوات</td><td>بكالوريوس</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+    <!-- نهاية المحتوى الأوسط -->
+
+  </div>
+  <!-- نهاية الحاوية -->
+
+  <!-- ============== 3) التذييل ============== -->
+  <div class="footer">
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <span class="contact-line">📍 أوجلة — ليبيا</span>
+      <span class="contact-line">📞 091-234-5678</span>
+      <span class="contact-line">✉ info@awjila.edu</span>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <p>اللوائح والقوانين</p>
+      <p>التقويم الأكاديمي</p>
+      <p>نتائج الامتحانات</p>
+    </div>
+    <div class="footer-col">
+      <h4>أوقات العمل</h4>
+      <p>الأحد — الخميس</p>
+      <p>8:00 ص — 4:00 م</p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2026 كلية التربية أوجلة — جميع الحقوق محفوظة
+  </div>
+
+</div>
+<!-- نهاية الحاوية الرئيسية للصفحة -->
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>كلية التربية أوجلة</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+
+    /* ==== (1) العلامة المائية كخلفية للصفحة ==== */
+    background-image: url("Background.jpg");
+    background-repeat: no-repeat;       /* نسخة واحدة فقط */
+    background-position: center;       /* في منتصف الشاشة */
+    background-attachment: fixed;       /* تبقى ثابتة عند تمرير الصفحة */
+    background-size: 520px;             /* حجم مناسب لعلامة مائية */
+  }
+
+  /* ==== (2) الرأس: الشعار على اليمين والاسم في المنتصف ==== */
+  .header {
+    background: #2c5282;
+    color: white;
+    padding: 12px 24px;
+    display: flex;            /* وضع الشعار والاسم في صف واحد */
+    align-items: center;
+  }
+  .header .logo {
+    width: 80px;              /* شعار الكلية أعلى اليمين */
+    height: 80px;
+  }
+  .header .title {
+    flex: 1;                  /* يأخذ المساحة المتبقية */
+    text-align: center;       /* اسم الكلية يبقى في المنتصف */
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .header .balance {
+    width: 80px;              /* كتلة موازنة حتى يظل الاسم في المنتصف تمامًا */
+  }
+
+  /* الحاوية: قائمة + محتوى */
+  .container {
+    display: flex;
+  }
+
+  /* القائمة الجانبية */
+  .sidebar {
+    width: 200px;
+    background: rgba(74, 85, 104, 0.70);   /* شبه شفافة لتظهر العلامة المائية خلفها بخفة */
+    color: white;
+    padding: 20px;
+  }
+  .sidebar h3 {
+    margin-top: 0;
+    border-bottom: 1px solid white;
+    padding-bottom: 8px;
+  }
+  .sidebar .item {
+    padding: 10px;
+    background: #2d3748;
+    margin-bottom: 8px;
+    border-radius: 4px;
+  }
+
+  /* المحتوى الأوسط */
+  .main {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.15);  /* أبيض شبه شفاف فتظهر العلامة المائية خلف النص */
+    padding: 25px;
+  }
+  .main h2 {
+    color: #2c5282;
+    border-bottom: 2px solid #bee3f8;
+    padding-bottom: 6px;
+    margin-top: 20px;
+  }
+  .main p {
+    line-height: 1.9;
+    color: #4a5568;
+  }
+
+  /* التذييل */
+  .footer {
+    background: #2d3748;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- الرأس: الشعار يمين + الاسم في المنتصف -->
+  <div class="header">
+    <img src="logo.jpg" alt="شعار كلية التربية أوجلة" class="logo">
+    <div class="title">كلية التربية أوجلة</div>
+    <div class="balance"></div>
+  </div>
+
+  <!-- الحاوية -->
+  <div class="container">
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar">
+      <h3>أقسام الكلية</h3>
+      <div class="item">قسم الحاسوب</div>
+      <div class="item">قسم الأحياء</div>
+      <div class="item">قسم علم النفس</div>
+      <div class="item">قسم اللغة الإنجليزية</div>
+    </div>
+
+    <!-- المحتوى الأوسط -->
+    <div class="main">
+      <h2>نبذة عن الكلية</h2>
+      <p>
+        كلية التربية أوجلة كلية تربوية تهدف إلى إعداد معلمين مؤهلين
+        في عدة تخصصات علمية وإنسانية. تضم الكلية أربعة أقسام رئيسية:
+        الحاسوب، الأحياء، علم النفس، واللغة الإنجليزية.
+      </p>
+
+      <h2>الرسالة</h2>
+      <p>
+        تقديم تعليم جيد يخدم منطقة الواحات ويواكب المعايير
+        الأكاديمية الحديثة في إعداد المعلمين.
+      </p>
+
+      <h2>الأهداف</h2>
+      <p>
+        - إعداد معلمين متخصصين.<br>
+        - توظيف التقنية في التعليم.<br>
+        - تشجيع البحث العلمي.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- التذييل -->
+  <div class="footer">
+    كلية التربية أوجلة © 2026 — info@awjila.edu
+  </div>
+
+</body>
+</html>
