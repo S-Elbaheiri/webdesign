@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل استضافة صفحات الويب على GitHub</title>
+<style>
+  /* ============================================================
+     دليل تعليمي — استضافة صفحات الطلاب على GitHub Pages
+     مادة: تصميم المواقع الإلكترونية (الوحدة السابعة)
+     ============================================================ */
+
+  :root {
+    --accent:        #2c7a7b;   /* تيل غامق */
+    --accent-soft:   #e6fffa;
+    --accent-dark:   #1d4e4f;
+    --ink:           #1a202c;
+    --ink-soft:      #4a5568;
+    --paper:         #fdfdfd;
+    --rule:          #e2e8f0;
+    --code-bg:       #f8fafc;
+    --code-border:   #cbd5e0;
+    --tag:           #c53030;
+    --attr:          #2b6cb0;
+    --str:           #2f855a;
+    --comment:       #718096;
+    --warn-bg:       #fffbeb;
+    --warn-border:   #d69e2e;
+    --warn-ink:      #744210;
+    --tip-bg:        #f0fff4;
+    --tip-border:    #38a169;
+    --tip-ink:       #276749;
+    --info-bg:       #ebf8ff;
+    --info-border:   #3182ce;
+    --info-ink:      #2c5282;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Tahoma", "Noto Naskh Arabic", "Arial", sans-serif;
+    background: #edf2f7;
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 30px auto;
+    background: var(--paper);
+    padding: 50px 60px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 4px;
+  }
+
+  /* ====== رأس الدليل ====== */
+  .doc-header {
+    border-bottom: 3px double var(--accent);
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 14px;
+    font-size: 13px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .doc-header h1 {
+    color: var(--accent);
+    font-size: 26px;
+    margin: 0 0 6px 0;
+  }
+  .doc-header .subtitle {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* ====== صناديق ====== */
+  .box {
+    border: 1px solid var(--rule);
+    border-right: 4px solid var(--accent);
+    background: #fafafa;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-size: 14.5px;
+  }
+  .box.tip   { background: var(--tip-bg);   border-right-color: var(--tip-border);  }
+  .box.warn  { background: var(--warn-bg);  border-right-color: var(--warn-border); }
+  .box.info  { background: var(--info-bg);  border-right-color: var(--info-border); }
+  .box .label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .box.tip  .label { color: var(--tip-ink);  }
+  .box.warn .label { color: #975a16; }
+  .box.info .label { color: var(--info-ink); }
+
+  /* ====== عناوين الأقسام ====== */
+  h2.section {
+    color: var(--accent);
+    font-size: 20px;
+    border-right: 5px solid var(--accent);
+    padding: 8px 12px;
+    margin: 36px 0 16px 0;
+    background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
+  }
+  h3 {
+    color: #2d3748;
+    font-size: 16px;
+    margin: 18px 0 8px 0;
+  }
+
+  p { margin: 10px 0; }
+  ul, ol { padding-right: 22px; }
+  li { margin: 5px 0; }
+
+  /* ====== بطاقة خطوة ====== */
+  .step {
+    border: 1px solid var(--rule);
+    border-right: 5px solid var(--accent);
+    background: #fafafa;
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 6px;
+  }
+  .step .step-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .step .step-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .step .step-title {
+    color: var(--accent-dark);
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .step ol, .step ul { font-size: 14.5px; }
+  .step li code, .step p code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--accent-dark);
+    font-family: "Consolas", monospace;
+    direction: ltr;
+    font-size: 13px;
+    border: 1px solid var(--rule);
+  }
+
+  /* ====== كود — أسلوب ورقي فاتح ====== */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-right: 4px solid var(--code-border);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    color: #2d3748;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .code-block .tag     { color: var(--tag); }
+  .code-block .attr    { color: var(--attr); }
+  .code-block .str     { color: var(--str); }
+  .code-block .comment { color: var(--comment); font-style: italic; }
+  .code-block .label-top {
+    display: block;
+    direction: rtl;
+    text-align: right;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  /* ====== جداول ====== */
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  table.grid th, table.grid td {
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    text-align: right;
+    vertical-align: top;
+  }
+  table.grid thead {
+    background: var(--accent);
+    color: #fff;
+  }
+  table.grid tbody tr:nth-child(even) { background: #f7fafc; }
+  table.grid td code {
+    background: #edf2f7;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: "Consolas", monospace;
+    direction: ltr;
+    font-size: 12.5px;
+  }
+
+  /* ====== قائمة checklist ====== */
+  ul.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  ul.checklist li {
+    padding: 8px 26px 8px 0;
+    position: relative;
+    font-size: 14.5px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  ul.checklist li:before {
+    content: "☐";
+    position: absolute;
+    right: 4px;
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: bold;
+  }
+
+  /* ====== تذييل ====== */
+  .doc-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  /* ====== الطباعة ====== */
+  @media print {
+    body { background: #fff; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      max-width: 100%;
+      padding: 18px;
+    }
+    .code-block {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #999 !important;
+    }
+    .code-block .tag,
+    .code-block .attr,
+    .code-block .str,
+    .code-block .comment { color: #000 !important; }
+    .step, .box { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 24px; }
+    .step .step-head { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ====================== رأس الدليل ====================== -->
+  <header class="doc-header">
+    <span class="doc-badge">دليل تعليمي</span>
+    <h1>استضافة صفحات الويب على GitHub</h1>
+    <p class="subtitle">خطوات بسيطة لنشر صفحة الطالب والحصول على رابط عام مجاني</p>
+  </header>
+
+  <!-- ====================== 1. ما هي GitHub Pages ====================== -->
+  <div class="box info">
+    <span class="label">ما هي GitHub Pages؟</span>
+    خدمة مجانية من موقع GitHub تتيح لك نشر أي صفحة ويب ثابتة (HTML + CSS + صور)
+    على الإنترنت والحصول على رابط عام بصيغة:
+    <code style="background:#fff;padding:2px 8px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:13px;border:1px solid var(--rule);">https://username.github.io/repository-name/</code>
+    يستطيع أي شخص في العالم فتحه دون تسجيل دخول.
+  </div>
+
+  <!-- ====================== 2. المتطلبات المسبقة ====================== -->
+  <h2 class="section">المتطلبات المسبقة</h2>
+  <ul>
+    <li>ملف HTML جاهز (مثل: <code style="background:#edf2f7;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;">homework-01-simple-answer-updated.html</code>).</li>
+    <li>أي ملفات مرافقة (الصور مثل <code style="background:#edf2f7;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;">logo.jpg</code> و <code style="background:#edf2f7;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;">Background.jpg</code>).</li>
+    <li>بريد إلكتروني لإنشاء حساب GitHub (لو لم يكن لديك واحد بعد).</li>
+  </ul>
+
+  <div class="box tip">
+    <span class="label">نصيحة قبل البدء</span>
+    قبل الرفع، أعد تسمية ملف صفحتك الرئيسية إلى <code style="background:#fff;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;border:1px solid var(--rule);">index.html</code>
+    لأن GitHub Pages يبحث دائمًا عن ملف بهذا الاسم ليعرضه كصفحة افتتاحية للموقع.
+  </div>
+
+  <!-- ====================== 3. الخطوات الخمس ====================== -->
+  <h2 class="section">الخطوات الخمس لنشر صفحتك</h2>
+
+  <!-- ---- الخطوة 1 ---- -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h3 class="step-title">إنشاء حساب GitHub</h3>
+    </div>
+    <ol>
+      <li>افتح المتصفح واذهب إلى الموقع: <code>github.com</code></li>
+      <li>اضغط زر <code>Sign up</code> في أعلى اليمين.</li>
+      <li>أدخل بريدك الإلكتروني، ثم اختر اسم مستخدم (مثال: <code>ahmed-awjila</code>) وكلمة مرور قوية.</li>
+      <li>اتبع خطوات التحقق ثم اضغط <code>Create account</code>.</li>
+      <li>افتح بريدك واضغط رابط التأكيد الذي أرسله GitHub لتفعيل الحساب.</li>
+    </ol>
+  </div>
+
+  <!-- ---- الخطوة 2 ---- -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h3 class="step-title">إنشاء مستودع جديد (Repository)</h3>
+    </div>
+    <ol>
+      <li>بعد تسجيل الدخول، اضغط أيقونة <code>+</code> في أعلى الصفحة ثم اختر <code>New repository</code>.</li>
+      <li>في حقل <code>Repository name</code> اكتب اسمًا قصيرًا بدون مسافات، مثال: <code>awjila-college</code>.</li>
+      <li>اختر <code>Public</code> (ضروري لكي يعمل النشر المجاني).</li>
+      <li>اترك بقية الخيارات كما هي، ثم اضغط <code>Create repository</code>.</li>
+    </ol>
+
+    <div class="code-block"><span class="label-top">شكل واجهة إنشاء المستودع</span>+-------------------------------------------+
+|  Create a new repository                  |
+|                                           |
+|  Repository name: [ awjila-college     ]  |
+|  Description:     (اختياري)               |
+|                                           |
+|  Visibility:                              |
+|    (•) Public          ← ضروري للنشر      |
+|    ( ) Private                            |
+|                                           |
+|  [ Cancel ]      [ Create repository ]    |
++-------------------------------------------+</div>
+  </div>
+
+  <!-- ---- الخطوة 3 ---- -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h3 class="step-title">رفع ملفات الصفحة</h3>
+    </div>
+    <ol>
+      <li>داخل المستودع الفارغ، اضغط زر <code>Add file</code> ثم اختر <code>Upload files</code>.</li>
+      <li>اسحب ملفاتك (HTML + الصور) إلى منطقة الإفلات، أو اضغط <code>choose your files</code>.</li>
+      <li>انتظر حتى تظهر علامة ✓ خضراء بجانب كل ملف (يعني اكتمل الرفع).</li>
+      <li>في حقل <code>Commit changes</code> اكتب رسالة قصيرة مثل: «إضافة صفحة الكلية».</li>
+      <li>اضغط زر <code>Commit changes</code> الأخضر في الأسفل.</li>
+    </ol>
+
+    <div class="box warn">
+      <span class="label">تحذير مهم — حساسية حالة الأحرف</span>
+      أسماء الملفات على GitHub حساسة لحالة الأحرف (Case-sensitive):
+      <code style="background:#fff;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;border:1px solid var(--rule);">Logo.jpg</code>
+      ليس نفس
+      <code style="background:#fff;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;border:1px solid var(--rule);">logo.jpg</code>.
+      احرص أن يكون اسم الملف في كود HTML مطابقًا تمامًا لاسم الملف المرفوع.
+    </div>
+
+    <div class="code-block"><span class="label-top">شكل قائمة ملفات المستودع بعد الرفع</span>awjila-college /
+ ├── index.html          ← الصفحة الرئيسية (الاسم إجباري)
+ ├── logo.jpg            ← الشعار
+ └── Background.jpg      ← العلامة المائية
+                          ✓ تم رفع 3 ملفات بنجاح</div>
+  </div>
+
+  <!-- ---- الخطوة 4 ---- -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">4</span>
+      <h3 class="step-title">تفعيل GitHub Pages</h3>
+    </div>
+    <ol>
+      <li>في أعلى المستودع، اضغط تبويب <code>Settings</code> (رمز الترس ⚙).</li>
+      <li>من القائمة الجانبية اليسرى، اضغط <code>Pages</code> (في قسم Code and automation).</li>
+      <li>تحت عنوان <code>Build and deployment</code>، ابحث عن قسم <code>Source</code>.</li>
+      <li>اختر <code>Deploy from a branch</code>.</li>
+      <li>في الحقل الأول اختر الفرع: <code>main</code>.</li>
+      <li>في الحقل الثاني اختر المجلد: <code>/ (root)</code>.</li>
+      <li>اضغط زر <code>Save</code>.</li>
+    </ol>
+
+    <div class="code-block"><span class="label-top">شكل صفحة Settings → Pages</span>Settings → Pages
++----------------------------------------------+
+|  GitHub Pages                                |
+|                                              |
+|  Build and deployment                        |
+|                                              |
+|  Source:  [ Deploy from a branch      ▾ ]    |
+|                                              |
+|  Branch:                                     |
+|    [ main ▾ ]   [ / (root) ▾ ]   [ Save ]    |
+|                                              |
+|  → بعد الحفظ، انتظر دقيقة ثم حدّث الصفحة      |
++----------------------------------------------+</div>
+  </div>
+
+  <!-- ---- الخطوة 5 ---- -->
+  <div class="step">
+    <div class="step-head">
+      <span class="step-num">5</span>
+      <h3 class="step-title">الحصول على الرابط العام</h3>
+    </div>
+    <ol>
+      <li>بعد الضغط على <code>Save</code>، انتظر 30 ثانية إلى دقيقة.</li>
+      <li>حدّث صفحة <code>Settings → Pages</code> (اضغط F5).</li>
+      <li>سيظهر في الأعلى صندوق أخضر مكتوب فيه: «Your site is live at ...».</li>
+      <li>انسخ الرابط، سيكون بصيغة: <code>https://username.github.io/awjila-college/</code></li>
+      <li>افتح الرابط في أي متصفح — صفحتك أصبحت منشورة على الإنترنت!</li>
+    </ol>
+
+    <div class="box tip">
+      <span class="label">ملاحظة</span>
+      أول مرة تستغرق دقيقة تقريبًا حتى يبني GitHub الصفحة. بعدها، أي تعديل جديد ترفعه
+      يظهر خلال ثوانٍ معدودة على نفس الرابط.
+    </div>
+  </div>
+
+  <!-- ====================== 4. مثال تطبيقي ====================== -->
+  <h2 class="section">مثال تطبيقي على ملفات الواجب</h2>
+  <p>
+    لنطبّق الخطوات على الواجب المنزلي الأول الذي أنجزته سابقًا. لديك ثلاثة ملفات:
+  </p>
+
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>الملف الأصلي</th>
+        <th>الاسم بعد إعادة التسمية</th>
+        <th>الوظيفة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>homework-01-simple-answer-updated.html</td>
+        <td><code>index.html</code></td>
+        <td>الصفحة الرئيسية</td>
+      </tr>
+      <tr>
+        <td>logo.jpg</td>
+        <td><code>logo.jpg</code></td>
+        <td>الشعار (يبقى اسمه كما هو)</td>
+      </tr>
+      <tr>
+        <td>Background.jpg</td>
+        <td><code>Background.jpg</code></td>
+        <td>العلامة المائية (يبقى اسمه كما هو)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>بعد إنشاء مستودع اسمه <code style="background:#edf2f7;padding:1px 6px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;">awjila-college</code> ورفع الملفات الثلاثة وتفعيل Pages، يصبح رابط صفحتك:</p>
+
+  <div class="code-block"><span class="label-top">الرابط الناتج (استبدل username باسم حسابك)</span>https://username.github.io/awjila-college/</div>
+
+  <!-- ====================== 5. الأخطاء الشائعة ====================== -->
+  <h2 class="section">أخطاء شائعة وحلولها</h2>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th style="width:30%">المشكلة</th>
+        <th style="width:35%">السبب</th>
+        <th style="width:35%">الحل</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>الرابط يظهر 404</td>
+        <td>الملف ليس اسمه <code>index.html</code></td>
+        <td>أعد تسمية ملفك الرئيسي إلى <code>index.html</code> (بحرف i صغير).</td>
+      </tr>
+      <tr>
+        <td>الصور لا تظهر</td>
+        <td>اسم الصورة في الكود يختلف عن اسم الملف المرفوع</td>
+        <td>تأكد من تطابق حالة الأحرف تمامًا، وارفع الصور في نفس المستودع.</td>
+      </tr>
+      <tr>
+        <td>الصفحة فارغة</td>
+        <td>رفعت HTML فقط ونسيت الصور المرافقة</td>
+        <td>ارفع كل ملفات المشروع في نفس المستودع.</td>
+      </tr>
+      <tr>
+        <td>المستودع خاص ولا يظهر للعامة</td>
+        <td>اخترت <code>Private</code> عند الإنشاء</td>
+        <td>اذهب إلى Settings → General → Change visibility → Public.</td>
+      </tr>
+      <tr>
+        <td>الرابط لا يعمل مباشرة بعد الحفظ</td>
+        <td>GitHub يحتاج وقتًا لبناء الصفحة</td>
+        <td>انتظر 60 ثانية ثم حدّث صفحة Pages.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ====================== 6. مقارنة سريعة ====================== -->
+  <h2 class="section">مقارنة سريعة بين خيارات الاستضافة</h2>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>الخدمة</th>
+        <th>التكلفة</th>
+        <th>الملاءمة</th>
+        <th>ملاحظة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>GitHub Pages</b></td>
+        <td>مجاني</td>
+        <td>المواقع الثابتة (HTML/CSS/JS)</td>
+        <td>الأفضل للطلاب، يتكامل مع Git.</td>
+      </tr>
+      <tr>
+        <td>Netlify</td>
+        <td>مجاني</td>
+        <td>المواقع الثابتة + نماذج</td>
+        <td>واجهة أبسط، لا يحتاج معرفة Git.</td>
+      </tr>
+      <tr>
+        <td>استضافة FTP تقليدية</td>
+        <td>مدفوعة عادة</td>
+        <td>المواقع الديناميكية (PHP/قواعد بيانات)</td>
+        <td>تتطلب شراء مساحة واسم نطاق.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ====================== 7. Checklist نهائي ====================== -->
+  <h2 class="section">قائمة تحقق نهائية قبل تسليم الرابط</h2>
+  <ul class="checklist">
+    <li>أعدت تسمية الملف الرئيسي إلى <code style="background:#edf2f7;padding:1px 5px;border-radius:3px;direction:ltr;font-family:Consolas,monospace;font-size:12.5px;">index.html</code>.</li>
+    <li>المستودع عام (<code>Public</code>).</li>
+      <li>جميع الصور مرفوعة في نفس المستودع.</li>
+    <li>أسماء الصور في الكود تطابق أسماء الملفات المرفوعة (حالة الأحرف).</li>
+    <li>تفعيل <code>GitHub Pages</code> على الفرع <code>main</code> والمجلد <code>/ (root)</code>.</li>
+    <li>ظهور صندوق «Your site is live at ...» الأخضر.</li>
+    <li>اختبرت الرابط في متصفح آخر (أو في وضع التصفح الخفي) وتظهر الصفحة كاملة.</li>
+    <li>نسخت الرابط بصيغة كاملة: <code>https://username.github.io/repository-name/</code>.</li>
+  </ul>
+
+  <div class="box info">
+    <span class="label">للمدرّس</span>
+    اطلب من كل طالب أن يرسل رابط GitHub Pages الخاص به بدل الملفات المبعثرة.
+    ذلك يعلّمه مسؤولية النشر، ويسهّل عليك فحص الصفحة مباشرة على الإنترنت دون تثبيت أي شيء.
+  </div>
+
+  <!-- ====================== تذييل الدليل ====================== -->
+  <footer class="doc-footer">
+    دليل استضافة صفحات الويب على GitHub &bull; مادة تصميم المواقع الإلكترونية
+    &bull; كلية التربية أوجلة
+  </footer>
+
+</div>
+
+</body>
+</html>
